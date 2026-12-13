@@ -4,10 +4,18 @@ A digital library where readers browse a catalogue and read or download books in
 
 This repository is the **frontend**. The API is in [API-Elibrary](https://github.com/codesbyharsh/API-Elibrary).
 
+<p align="center">
+  <a href="https://elibra.vercel.app/"><img src="https://img.shields.io/badge/Live%20demo-elibra.vercel.app-1F4E79?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo" /></a>
+  <a href="https://github.com/codesbyharsh/API-Elibrary"><img src="https://img.shields.io/badge/API-API--Elibrary-181717?style=for-the-badge&logo=github&logoColor=white" alt="API repo" /></a>
+</p>
+
+![ELibrary home](docs/elibrary.jpg)
+
 | Part | Where | Status |
 | --- | --- | --- |
 | Frontend (Vercel) | [elibra.vercel.app](https://elibra.vercel.app/) | Live |
-| API | [API-Elibrary](https://github.com/codesbyharsh/API-Elibrary) | Offline: the hosting free tier ran out |
+| Admin pages | [elibra.vercel.app](https://elibra.vercel.app/), shown after signing in with the admin account | Live |
+| Backend API (Render) | [api-elibrary.onrender.com](https://api-elibrary.onrender.com) · code in [API-Elibrary](https://github.com/codesbyharsh/API-Elibrary) | Offline: the hosting free tier ran out |
 | S3 storage | AWS | Offline: the AWS free tier expired |
 
 > Because the API and the bucket are offline, the live demo shows the interface but cannot load or upload books. Everything works when run locally with your own MongoDB and S3 credentials.
