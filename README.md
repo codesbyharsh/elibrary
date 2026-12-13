@@ -1,219 +1,96 @@
-# 📚 ELibrary – Online Digital Library System
+# 📚 ELibrary — online digital library
 
-**ELibrary** is a complete digital library web application where users can browse, read, and download books, while admins can upload and manage PDF content. Firebase Authentication handles user login & registration. PDF storage, and image storage not working due to AWS free-tier expiry.
+A digital library where readers browse a catalogue and read or download books in the browser, and an admin uploads and removes titles. Books and thumbnails are stored on **AWS S3**, metadata in **MongoDB Atlas**, and sign-in runs on **Firebase Authentication**. Built May 2023 – Apr 2024.
 
----
+This repository is the **frontend**. The API is in [API-Elibrary](https://github.com/codesbyharsh/API-Elibrary).
 
-## 🎥 Project Demo
+| Part | Where | Status |
+| --- | --- | --- |
+| Frontend (Vercel) | [elibra.vercel.app](https://elibra.vercel.app/) | Live |
+| API | [API-Elibrary](https://github.com/codesbyharsh/API-Elibrary) | Offline: the hosting free tier ran out |
+| S3 storage | AWS | Offline: the AWS free tier expired |
 
-| Platform | Status | Link |
-|----------|--------|------|
-| **Frontend** (Vercel) | 🔥 Active | [https://elibra.vercel.app/](https://elibra.vercel.app/) |
-| **Backend API** (Render) | ⚡ Stopped | [https://api-elibrary.onrender.com](https://api-elibrary.onrender.com) |
-| **Admin Dashboard** | 🔐 Secure | [Admin Login](https://elibra.vercel.app/) |
-
----
-
-### 🛠️ Deployment Sequence
-
-1. **Backend (Node + Express) on Render** 
-
- -  Handles file upload, deletion, and book management
-
-  - Originally used AWS S3 for PDF storage
-
- -  Connected to MongoDB Atlas
-
-2. **Frontend (React + Firebase Auth) on Vercel**  
-
-  - Add backend API URL to .env before deployment
-
-3. **Firebase Authentication**  
-
-  - Email/Password Login
-
-  - Registration
-
-  - Forgot Password
-
-
-4. **Scalable Book Storage Using AWS S3 Bucket**  
-
-  Using S3 bucket we are able to store PDFs of Books any size.
-
-5. **MongoDB Atlas**
-
-   Stores user info, book metadata, and admin operations
+> Because the API and the bucket are offline, the live demo shows the interface but cannot load or upload books. Everything works when run locally with your own MongoDB and S3 credentials.
 
 ---
 
-## 🔧 Components Overview
+## Features
 
-This app runs using three main components:
+**Readers**
+- Email/password sign-up and login, forgot password (Firebase Authentication)
+- Browse the catalogue with instant search; light and dark themes
+- Read a book in an in-browser PDF viewer, or download it
 
-### 1. Frontend (React + Firebase Auth)
-- Login/Signup
-- Forgot Password
-- Dark/Light Theme
-- Browse Books
-- Read / Download Book
-- 🌐 [Repository](https://github.com/codesbyharsh/elibrary.git)
-- 🌐 [Live Frontend](https://elibra.vercel.app/)
+**Admin**
+- Upload a PDF with its thumbnail and metadata (stored on S3, indexed in MongoDB)
+- Delete books
+- Admin pages are shown only to the admin account
 
-### 2. Backend (Node.js + Express + MongoDB)
-- Admin login
-- Upload PDF (to S3)
-- Delete Book
-- CRUD for books
-- 🌐 [Repository](https://github.com/codesbyharsh/API-Elibrary.git)
+## Tech
 
-### 3. AWS S3 Bucket (PDF Storage)
-- Cloud-based storage for book files and thumbnails
-
-- Accepts PDFs, No file-size issues, Free-tier friendly
-
----
-## 📦 Prerequisites
-```bash
-- Node.js (LTS version)
-- MongoDB Atlas account
-- AWS Account
-- Firebase project with Authentication enabled
-- Vercel & Render accounts for hosting
-- `.env` file configured with all credentials
-```
----
-
-## ⚙️ Tech Stack
-
-- 🧠 **React.js** – Frontend framework
-- 🎨 **Tailwind CSS** – Styling
-- 🔐 **Firebase Authentication** – User management
-- 🟢 **Node.js + Express** – Backend server
-- 🍃 **MongoDB Atlas** – Database
-- ☁️ **AWS S3 Bucket** – PDF and image storage
-- 🚀 **Vercel + Render** – Hosting platforms
+React, Vite, Redux Toolkit, Chakra UI, Framer Motion, Firebase Authentication, `@react-pdf-viewer` (pdf.js) · API: Node.js, Express, Mongoose, Multer + multer-s3, AWS S3
 
 ---
 
-## 🛠️ Frontend Setup (Local)
+## Run locally
 
-### 1. Clone the Repository
 ```bash
 git clone https://github.com/codesbyharsh/elibrary.git
-cd elibrary-frontend
-```
-
-### 2. Install Dependencies
-```bash
+cd elibrary
 npm install
-# or
-npm i
 ```
 
-### 3. Configure Environment Variables
-Create a .env file in the root directory with:
-```bash
-Create a .env file in the root directory of the project.
+1. Create a Firebase project with Email/Password authentication enabled and put its config in `src/pages/LoginPage/firebase/config.js`.
+2. Create `.env`:
 
-Add the required environment variables inside it.
+   ```bash
+   VITE_ADMIN=            # email of the account that gets the upload and delete pages
+   ```
 
-Sample .env file is provided in the code.
-```
+3. Point the API calls at your running [API-Elibrary](https://github.com/codesbyharsh/API-Elibrary) instance, then:
 
-### 4. Run the App
-```bash
-npm run dev
-```
-Application will run on: http://localhost:5173 
-
----
-# Implimentation #
-
-## Client Side
-### 🔐 Login Page
-![Login](./src/public/login_registration.png)
-
-### 🔐 Password Recovery 
-![Login](./src/public/password_recovery.png)
-
-### 🏠 Homepage
- **Dark Theme**
-![Homepage](./src/public/home_dark_theme.png)
-
- **Light Theme**
-![Homepage](./src/public/home_light_theme.png)
-
-
-### 📤 Read Book 
-![Read Book](./src/public/read_book.png)
-
----
-## Admin Side
-### 📤 Upload Book Page
-![Upload Book](./src/public/upload_book.png)
-
-### 📤 Delete Book Page
-![Delete Book](./src/public/elibra_admin_delete.png)
-
----
-## Backend Work
-### 📤 AWS S3 Bucket Storage
-#### Bucket
-![Bucket](./src/public/S3_Storage_bucket.png)
-#### Folders
-![Folders](./src/public/S3_bucket_folders.png)
-#### Book Files
-![Book Files](./src/public/Books_Files.png)
-#### Book Thumbnails
-![Book Thumbnails](./src/public/Thumbnail_files.png)
-
-### Firebase Authentic Users List
-![Firebase Users List](./src/public/firebase_authentic_users_list.png)
-
-
-### MongoDB Books Information
-![MongoDB Books Info](./src/public/mongoDB_books_info.png)
-
----
-## Diagrams
-
-### Flow Chart
-![Flow Chart](./src/public/Flow_chart.png)
-
-### Sequence Diagram
-![Sequence Diagram](./src/public/sequence_diagram.png)
+   ```bash
+   npm run dev            # http://localhost:5173
+   ```
 
 ---
 
-### 🙌 Thanks for Checking Out ELibrary!
+## Screenshots
 
-***ELibrary is one of my full-stack portfolio projects built to learn real-world concepts like:***
+### Reader
 
-``` bash
-- Scalable PDF storage
+| Login and registration | Password recovery |
+| --- | --- |
+| ![Login](./src/public/login_registration.png) | ![Password recovery](./src/public/password_recovery.png) |
 
-- Role-based access (Admin/User)
+| Home, dark theme | Home, light theme |
+| --- | --- |
+| ![Home dark](./src/public/home_dark_theme.png) | ![Home light](./src/public/home_light_theme.png) |
 
-- Firebase Authentication
+![Read a book](./src/public/read_book.png)
 
-- Real backend deployment using Render
+### Admin
 
-- Cloud hosting using Vercel
+| Upload | Delete |
+| --- | --- |
+| ![Upload](./src/public/upload_book.png) | ![Delete](./src/public/elibra_admin_delete.png) |
 
-- MongoDB Atlas integration
+### Behind the scenes
 
-- File upload handling
-```
+| S3 bucket | Folders | Book files | Thumbnails |
+| --- | --- | --- | --- |
+| ![Bucket](./src/public/S3_Storage_bucket.png) | ![Folders](./src/public/S3_bucket_folders.png) | ![Books](./src/public/Books_Files.png) | ![Thumbnails](./src/public/Thumbnail_files.png) |
+
+| Firebase users | MongoDB book records |
+| --- | --- |
+| ![Firebase users](./src/public/firebase_authentic_users_list.png) | ![MongoDB](./src/public/mongoDB_books_info.png) |
+
+### Diagrams
+
+| Flow chart | Sequence diagram |
+| --- | --- |
+| ![Flow chart](./src/public/Flow_chart.png) | ![Sequence diagram](./src/public/sequence_diagram.png) |
+
 ---
 
-**If you want to collaborate, improve this project, or discuss ideas, feel free to connect!**
-
-📧 Email: jadhavh655@gmail.com
-
-💼 GitHub: https://github.com/codesbyharsh
-
-🌐 [Portfolio](https://portfolio-harshal-jadhav.vercel.app/)
-
----
-## ⭐ If you liked this project, don’t forget to star the repository!
+**Harshal Jadhav** · [Portfolio](https://portfolio-harshal-jadhav.vercel.app) · [LinkedIn](https://linkedin.com/in/codesbyharsh) · jadhavh655@gmail.com
